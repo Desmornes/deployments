@@ -9,11 +9,11 @@ with DAG(
     start_date=datetime(2026, 11, 1),
     catchup=False,
     default_args={"retries": 2, "retry_delay": timedelta(minutes=5)},
-    tags=["kraken", 'commit:06c9bd9481cce025836da7d8f3ff7cc3a6bd4407'],
+    tags=["kraken", 'commit:064cedf9236c4411c18bd3b7844e03a2aa76128b'],
 ):
     DockerOperator(
         task_id="run_job",
-        image='ghcr.io/desmornes/kraken-bootstrap@sha256:122f725b2251bf2883bd608c0009ddeb073ad5b2e25a09a68df6f399237aa1ec',
+        image='ghcr.io/desmornes/kraken-bootstrap@sha256:c705ac52d3862eff83f79d028116a7dea85f3cffbfa52d3fc2a2d8b4e4bf9763',
         execution_timeout=timedelta(minutes=30),
         mount_tmp_dir=False,
         auto_remove="success",
